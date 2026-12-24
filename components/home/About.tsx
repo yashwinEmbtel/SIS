@@ -13,18 +13,6 @@ export default function About() {
             {about.paragraphs.map((p, i) => (
               <p key={i}>{richText(p)}</p>
             ))}
-            <div className="arate">
-              <div className="as" aria-hidden="true">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <i key={n}>★</i>
-                ))}
-              </div>
-              <div className="at">
-                <b>{about.rating.title}</b>
-                <small>{about.rating.subtitle}</small>
-              </div>
-              <a href={about.rating.href}>{about.rating.linkLabel}</a>
-            </div>
             <div className="bul">
               {about.bullets.map((b) => (
                 <div key={b}>{b}</div>

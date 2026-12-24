@@ -135,10 +135,40 @@ export default function ScrollAnimations() {
     allReveal.forEach((el) => observer.observe(el));
     document.querySelectorAll<HTMLElement>(".sis-page .hero .hstats b").forEach(animateCount);
 
+    // UnfoldXR-inspired cursor spotlight & subtle 3D card tilt on fine-pointer devices
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const interactiveCards = canHover
+      ? document.querySelectorAll<HTMLElement>(".sis-page .wy, .sis-page .guide, .sis-page .rv-card")
+      : [];
+
+    const cleanups: Array<() => void> = [];
+    interactiveCards.forEach((card) => {
+      const onMove = (e: MouseEvent) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        const rx = ((y - 50) / 50) * -3.5;
+        const ry = ((x - 50) / 50) * 3.5;
+        card.style.setProperty("--mx", `${x.toFixed(1)}%`);
+        card.style.setProperty("--my", `${y.toFixed(1)}%`);
+        card.style.transform = `perspective(900px) translateY(-5px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      };
+      const onLeave = () => {
+        card.style.transform = "";
+      };
+      card.addEventListener("mousemove", onMove);
+      card.addEventListener("mouseleave", onLeave);
+      cleanups.push(() => {
+        card.removeEventListener("mousemove", onMove);
+        card.removeEventListener("mouseleave", onLeave);
+      });
+    });
+
     return () => {
       cancelAnimationFrame(rafId);
       document.removeEventListener("click", onAnchorClick);
       window.removeEventListener("scroll", updateProgress);
+      cleanups.forEach((fn) => fn());
       lenis.destroy();
       observer.disconnect();
     };

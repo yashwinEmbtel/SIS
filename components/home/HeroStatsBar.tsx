@@ -26,10 +26,13 @@ export default function HeroStatsBar() {
               sx={{
                 position: "relative",
                 py: { xs: 2.5, md: 3.25 },
-                px: { xs: 2, md: 3 },
+                px: { xs: 2.5, md: 3.5 },
                 display: "flex",
-                alignItems: "center",
-                gap: 2,
+                flexDirection: "column",
+                alignItems: "flex-start",
+                justifyContent: "center",
+                textAlign: "left",
+                gap: 0.65,
                 borderBottom: {
                   xs: idx < hero.stats.length - 1 ? "1px solid #e7ddd0" : "none",
                   sm: idx < 2 ? "1px solid #e7ddd0" : "none",
@@ -63,12 +66,12 @@ export default function HeroStatsBar() {
                 component="b"
                 className="stat-val"
                 sx={{
-                  fontSize: { xs: "1.9rem", md: "2.25rem" },
-                  fontWeight: 700,
+                  fontFamily: '"Lora", serif',
+                  fontSize: { xs: "2rem", md: "2.45rem" },
+                  fontWeight: 600,
                   lineHeight: 1,
                   letterSpacing: "-0.02em",
                   color: "primary.main",
-                  minWidth: "fit-content",
                 }}
               >
                 {s.value}
@@ -76,12 +79,12 @@ export default function HeroStatsBar() {
               <Typography
                 component="span"
                 sx={{
-                  fontSize: "0.78rem",
+                  fontSize: "0.76rem",
                   fontWeight: 600,
-                  letterSpacing: "0.06em",
+                  letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  color: "#6b3a34",
-                  lineHeight: 1.35,
+                  color: "#5c4b45",
+                  lineHeight: 1.4,
                 }}
               >
                 {s.label}
