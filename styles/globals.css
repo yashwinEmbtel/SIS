@@ -62,7 +62,7 @@ html{scroll-padding-top:84px}
 
 /* Card media & link glide transitions */
 .sis-page .icard .ph,.sis-page .vcard .vi{transition:transform .45s cubic-bezier(.22,1,.36,1)}
-.sis-page .icard:hover .ph,.sis-page .vcard:hover .vi{transform:scale(1.04)}
+.sis-page .vcard:hover .vi{transform:scale(1.04)}
 .sis-page .ccard img{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
 .sis-page .ccard:hover img{transform:scale(1.08);box-shadow:0 8px 18px rgb(92 10 10 / .16)}
 .sis-page .guide{transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .24s ease,box-shadow .24s ease}
@@ -100,7 +100,7 @@ html,body{overflow-x:clip;max-width:100%}
 /* Upgraded card designs & hover animations across HelpPaths, VisaCategories, Countries */
 .sis-page .mq .icard,.sis-page .mq .vcard,.sis-page .mq .ccard{position:relative;overflow:hidden;border-radius:18px;border:1px solid #eadfd2;box-shadow:0 8px 22px rgb(60 20 10 / .05);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .25s ease}
 .sis-page .mq .icard{display:flex;flex-direction:column;justify-content:space-between;min-height:326px;padding:18px}
-.sis-page .mq .icard .ph{height:165px;margin:-18px -18px 16px;overflow:hidden}
+.sis-page .mq .icard .ph{height:165px;margin:-18px -18px 24px;overflow:visible}
 .sis-page .mq .icard .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgb(36 21 18 / .28) 100%);pointer-events:none}
 .sis-page .mq .icard .ph .ic{z-index:2;width:40px;height:40px;border-radius:12px;border:1px solid #f0e2d4;transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .25s ease,color .25s ease}
 .sis-page .mq .icard:hover .ph .ic{transform:translateY(-3px) scale(1.06);background:var(--m);color:#fff}
