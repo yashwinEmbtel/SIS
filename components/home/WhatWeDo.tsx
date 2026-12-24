@@ -59,6 +59,8 @@ export default function WhatWeDo() {
               borderRadius: "12px",
               border: "1px solid #e7ddd0",
               flexShrink: 0,
+              flexWrap: "wrap",
+              maxWidth: "100%",
               "& .MuiToggleButton-root": {
                 border: 0,
                 borderRadius: "9px !important",

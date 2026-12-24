@@ -4,3 +4,4 @@
 @media(max-width:900px){.sis-ft .ft-top{grid-template-columns:1fr;gap:24px}}
 .sis-ft{--side:clamp(24px,5vw,80px);width:100%;max-width:100%;margin:0}
 @media(max-width:680px){.sis-ft{--side:16px}}
+@media(max-width:520px){.sis-ft .ft-top .talk a{padding:9px 14px;font-size:12.5px}.sis-ft .map{min-height:210px!important}}

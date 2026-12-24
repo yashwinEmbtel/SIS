@@ -81,3 +81,18 @@ html{scroll-padding-top:84px}
 @media(prefers-reduced-motion:reduce){.sis-progress{display:none}.sis-anim-ready .about-img .abadge,.sis-anim-ready .eyebrow:before{animation:none}}
 
 .sis-page{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+
+/* Complete responsive safeguards (tablets & small phones) */
+html,body{overflow-x:clip;max-width:100%}
+.sis-page .final-meta a{overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:680px){
+  .sis-page .hero{padding-top:36px!important;padding-bottom:36px!important}
+  .sis-page .about-img:before{inset:10px -8px -10px 8px}
+  .sis-page .btn-row .cta{white-space:normal;text-align:center}
+}
+@media(max-width:460px){
+  .sis-page .btn-row,.sis-page .final-btns .btn-row{grid-template-columns:1fr!important}
+  .sis-page .hero h1{font-size:1.75rem!important}
+  .sis-page .sec h2,.sis-page .how h2{font-size:1.55rem!important}
+  iframe[title="chat widget"]{max-width:calc(100vw - 24px)!important;max-height:75vh!important}
+}
