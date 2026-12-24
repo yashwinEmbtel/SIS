@@ -1,0 +1,83 @@
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:#2a2522;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+ul{padding:0;margin:0;list-style:none}
+h1,h2,h3,h4,p{margin-top:0}
+
+/* SIS has more top-level nav items than BAAS: tighten so the bar fits on one row */
+@media(min-width:1001px){
+  .sis-hd .menu>li>a{padding:28px 7px;font-size:13.5px;gap:4px}
+  .sis-hd .brand{width:clamp(170px,14vw,210px)}
+  .sis-hd .bar>.cta{padding:11px 16px;font-size:13.5px}
+}
+@media(min-width:1001px) and (max-width:1380px){.sis-hd .bar>.cta{display:none}}
+#cities .chip{border:1px solid var(--line,#e7ddd0);background:#faf5ee}
+
+.sis-wa{position:fixed;left:20px;bottom:20px;z-index:99999;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.sis-wa *{box-sizing:border-box}.sis-wa .t{position:absolute;opacity:0;pointer-events:none}.sis-wa .b{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#1fa855;color:#fff;cursor:pointer;box-shadow:0 6px 18px rgb(0 0 0 / .3);animation:sisWaGlow 2s ease-out infinite;transition:transform .2s}.sis-wa .b:hover{transform:scale(1.08);animation-play-state:paused;box-shadow:0 0 0 6px rgb(31 168 85 / .35),0 8px 22px rgb(0 0 0 / .35)}.sis-wa .t:focus-visible+.b{outline:3px solid #fff;outline-offset:2px}.sis-wa .t:checked+.b{animation:none}.sis-wa .b svg{width:56%;height:56%;display:block;fill:currentColor}.sis-wa .b:before{content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);background:#2a2522;color:#fff;font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:8px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}.sis-wa .b:hover:before{opacity:1}.sis-wa .t:checked+.b:before{display:none}.sis-wa .p{display:none;position:absolute;left:0;bottom:72px;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgb(0 0 0 / .35);color:#2a2522}.sis-wa .t:checked~.p{display:block;animation:sisWaPop .2s ease-out}.sis-wa .h{display:flex;align-items:center;gap:12px;background:#128c4a;color:#fff;padding:14px 16px}.sis-wa .h b{display:block;font-size:14px;line-height:1.3;color:#fff}.sis-wa .h small{display:block;font-size:12px;color:#d6f3e2}.sis-wa .a{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#1fa855}.sis-wa .a svg{width:22px;height:22px;fill:#fff}.sis-wa .x{margin-left:auto;font-size:26px;line-height:1;cursor:pointer;padding:0 4px;color:#fff}.sis-wa .bd{background:#efeae2;padding:16px}.sis-wa .m{background:#fff;border-radius:0 12px 12px 12px;padding:10px 14px;font-size:13.5px;line-height:1.5;box-shadow:0 1px 2px rgb(0 0 0 / .12);margin-bottom:12px;max-width:92%}.sis-wa .q{display:flex;flex-direction:column;gap:8px}.sis-wa .q a,.sis-wa .q a:visited{display:block;background:#fff;border:1px solid #1fa855;border-radius:20px;padding:8px 14px;font-size:13px;text-align:center;color:#128c4a;text-decoration:none;cursor:pointer}.sis-wa .q a:hover{background:#1fa855;color:#fff}.sis-wa .go,.sis-wa .go:visited{display:flex;align-items:center;justify-content:center;gap:8px;background:#1fa855;color:#fff;font-weight:600;font-size:14px;padding:13px;text-decoration:none;cursor:pointer}.sis-wa .go:hover{background:#128c4a;color:#fff}.sis-wa .go svg{width:18px;height:18px;fill:#fff}@keyframes sisWaGlow{0%{box-shadow:0 0 0 0 rgb(31 168 85 / .65),0 6px 18px rgb(0 0 0 / .3)}70%{box-shadow:0 0 0 22px #fff0,0 6px 18px rgb(0 0 0 / .3)}100%{box-shadow:0 0 0 0 #fff0,0 6px 18px rgb(0 0 0 / .3)}}@keyframes sisWaPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:560px){.sis-wa{left:14px;bottom:14px}.sis-wa .b{width:52px;height:52px}.sis-wa .b:before{display:none}.sis-wa .p{bottom:64px}}@media(prefers-reduced-motion:reduce){.sis-wa .b,.sis-wa .t:checked~.p{animation:none}}
+
+iframe[title="chat widget"]{max-width:330px!important;max-height:440px!important}
+
+/* Scroll reveal, hero entrance & micro-transitions */
+.sis-anim-ready .sis-reveal{opacity:0;transform:translateY(26px);transition:opacity .65s cubic-bezier(.22,1,.36,1) var(--sis-delay,0ms),transform .65s cubic-bezier(.22,1,.36,1) var(--sis-delay,0ms);will-change:opacity,transform}
+.sis-anim-ready .sis-reveal.is-in{opacity:1;transform:none}
+
+.sis-anim-ready .hero .badge{animation:sisFadeUp .55s cubic-bezier(.22,1,.36,1) .04s both}
+.sis-anim-ready .hero h1{animation:sisFadeUp .6s cubic-bezier(.22,1,.36,1) .12s both}
+.sis-anim-ready .hero .rule{animation:sisFadeUp .55s cubic-bezier(.22,1,.36,1) .18s both}
+.sis-anim-ready .hero .l>p{animation:sisFadeUp .6s cubic-bezier(.22,1,.36,1) .24s both}
+.sis-anim-ready .hero .btn-row{animation:sisFadeUp .6s cubic-bezier(.22,1,.36,1) .3s both}
+.sis-anim-ready .hero .hstats{animation:sisFadeUp .6s cubic-bezier(.22,1,.36,1) .36s both}
+.sis-anim-ready .hero .chips{animation:sisFadeUp .6s cubic-bezier(.22,1,.36,1) .42s both}
+
+.sis-page .cta{transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s cubic-bezier(.22,1,.36,1),opacity .2s ease!important}
+.sis-page .cta:active{transform:scale(.97)!important}
+.sis-page .icard,.sis-page .vcard,.sis-page .wy,.sis-page .rv-card,.sis-page .faq details.q,.sis-page .chip{transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s cubic-bezier(.22,1,.36,1),border-color .24s ease}
+.sis-page .icard:hover,.sis-page .vcard:hover,.sis-page .wy:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgb(60 20 10 / .11)}
+.sis-page .faq details.q:hover{border-color:#d8c3ae}
+.sis-page .chip:hover{transform:translateY(-2px);border-color:var(--m)}
+.sis-page .about-img img{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.sis-page .about-img:hover img{transform:scale(1.02)}
+.sis-hd .menu>li>a{transition:color .18s ease}
+.sis-hd .sub{transition:opacity .2s ease,transform .2s ease}
+
+@keyframes sisFadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.sis-anim-ready .sis-reveal{opacity:1;transform:none;transition:none}.sis-anim-ready .hero *{animation:none!important}}
+
+/* UnfoldXR-inspired directional reveals, shimmer buttons & smooth micro-interactions */
+html{scroll-padding-top:84px}
+.sis-anim-ready .sis-reveal.sis-from-left{transform:translateX(-28px)}
+.sis-anim-ready .sis-reveal.sis-from-right{transform:translateX(28px)}
+.sis-anim-ready .sis-reveal.sis-from-left.is-in,.sis-anim-ready .sis-reveal.sis-from-right.is-in{transform:none}
+.sis-anim-ready .sec .rule.sis-reveal{transform:scaleX(0);transform-origin:left center}
+.sis-anim-ready .sec .rule.sis-reveal.is-in{transform:scaleX(1)}
+
+/* Button shimmer sweep + tactile spring */
+.sis-page .cta,.sis-page .MuiButton-root{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s cubic-bezier(.22,1,.36,1),background-color .2s ease!important}
+.sis-page .cta:after,.sis-page .MuiButton-root:after{content:"";position:absolute;top:0;left:-120%;width:65%;height:100%;background:linear-gradient(105deg,transparent 20%,rgb(255 255 255 / .24) 50%,transparent 80%);transform:skewX(-20deg);transition:left .55s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.sis-page .cta:hover:after,.sis-page .MuiButton-root:hover:after{left:140%}
+.sis-page .cta:hover,.sis-page .MuiButton-root:hover{transform:translateY(-2px)!important}
+.sis-page .cta:active,.sis-page .MuiButton-root:active{transform:scale(.97)!important}
+
+/* Card media & link glide transitions */
+.sis-page .icard .ph,.sis-page .vcard .vi{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.sis-page .icard:hover .ph,.sis-page .vcard:hover .vi{transform:scale(1.04)}
+.sis-page .ccard img{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+.sis-page .ccard:hover img{transform:scale(1.08);box-shadow:0 8px 18px rgb(92 10 10 / .16)}
+.sis-page .guide{transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .24s ease,box-shadow .24s ease}
+.sis-page .guide:hover{transform:translateY(-3px);border-color:var(--m);box-shadow:0 12px 26px rgb(60 20 10 / .08)}
+.sis-page .hstats>div{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease}
+.sis-page .hstats>div:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgb(92 10 10 / .14)}
+.sis-page .rv-card{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease}
+.sis-page .rv-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgb(60 20 10 / .1)}
+
+/* iaire-inspired Lenis scroll progress bar & ambient motion */
+.sis-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100000;background:linear-gradient(90deg,#5c0a0a,#b01f1f 50%,#d4a24c);transform:scaleX(0);transform-origin:left center;pointer-events:none}
+.sis-anim-ready .about-img .abadge{animation:sisFloatBadge 4.2s ease-in-out infinite}
+.sis-anim-ready .eyebrow:before{animation:sisDotPulse 2.6s ease-in-out infinite}
+@keyframes sisFloatBadge{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sisDotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.65}}
+@media(prefers-reduced-motion:reduce){.sis-progress{display:none}.sis-anim-ready .about-img .abadge,.sis-anim-ready .eyebrow:before{animation:none}}
+
+.sis-page{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}

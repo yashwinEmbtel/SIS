@@ -1,0 +1,16 @@
+export { default as Hero } from "./Hero";
+export { default as HeroStatsBar } from "./HeroStatsBar";
+export { default as About } from "./About";
+export { default as WhatWeDo } from "./WhatWeDo";
+export { default as HelpPaths } from "./HelpPaths";
+export { default as Reviews } from "./Reviews";
+export { default as VisaCategories } from "./VisaCategories";
+export { default as HowItWorks } from "./HowItWorks";
+export { default as HelpBanner } from "./HelpBanner";
+export { default as WhyUs } from "./WhyUs";
+export { default as ExpertLetters } from "./ExpertLetters";
+export { default as Countries } from "./Countries";
+export { default as Updates } from "./Updates";
+export { default as Faq } from "./Faq";
+export { default as Cities } from "./Cities";
+export { default as FinalCta } from "./FinalCta";
